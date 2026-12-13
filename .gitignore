@@ -1,0 +1,22 @@
+# 签名私钥：绝对不要入库
+*.pem
+*.key
+
+# 打包产物（GitHub Releases 另行分发）
+*.crx
+*.zip
+*.xpi
+
+# 临时构建脚本与测试页
+_*.mjs
+_*.py
+_*.html
+_*.png
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.log

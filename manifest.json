@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "NBA 直播球员数据悬浮面板",
+  "version": "2.0.0",
+  "description": "在腾讯体育 NBA 直播页叠加可拖拽的球员实时数据面板，全屏观看时依然可见。",
+  "minimum_chrome_version": "114",
+
+  "permissions": [],
+  "host_permissions": [
+    "https://matchweb.sports.qq.com/*"
+  ],
+
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://sports.qq.com/kbsweb/*",
+        "https://sports.qq.com/kbs/*",
+        "https://sports.qq.com/nba/*",
+        "https://kbs.sports.qq.com/*",
+        "https://nba.stats.qq.com/*"
+      ],
+      "js": [
+        "src/content/adapter.js",
+        "src/content/bridge.js",
+        "src/content/ui.js",
+        "src/content/main.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+
+  "action": {
+    "default_title": "刷新球员数据面板（也可在页面内点击悬浮球）"
+  },
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
